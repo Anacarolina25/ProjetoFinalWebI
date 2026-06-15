@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>VooLivre</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <header>
+    <div class="logo">✈ voo<span>livre</span></div>
+    <div class="tabs">
+      <button class="tab active" onclick="trocarAba('voos', this)">✈ Voos Disponíveis</button>
+      <button class="tab" onclick="trocarAba('reservar', this)">＋ Reservar</button>
+      <button class="tab" onclick="trocarAba('reservas', this)">📋 Minhas Reservas</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- VOOS DISPONÍVEIS -->
+    <div id="page-voos" class="page active">
+      <div class="page-title">Voos Disponíveis</div>
+      <div class="page-sub">Encontre e reserve seu próximo destino</div>
+      <div class="filtros">
+        <input id="f-origem"  placeholder="🔍 Origem"  oninput="filtrarVoos()"/>
+        <input id="f-destino" placeholder="🔍 Destino" oninput="filtrarVoos()"/>
+        <input id="f-data" type="date" onchange="filtrarVoos()"/>
+      </div>
+      <div id="lista-voos">
+        <div class="empty">
+          <div class="empty-icon">⏳</div>
+          Carregando voos...
+        </div>
+      </div>
+    </div>
+
+    <!-- RESERVAR -->
+    <div id="page-reservar" class="page">
+      <div class="page-title">Reservar Voo</div>
+      <div class="page-sub">Preencha seus dados e confirme a reserva</div>
+      <div id="alert-r" class="alert"></div>
+      <div class="card">
+        <div class="form-grid">
+          <div class="field field-full">
+            <label>Voo</label>
+            <select id="r-voo" onchange="atualizarInfoVoo()">
+              <option value="">Selecionar voo...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Nome Completo</label>
+            <input id="r-nome" placeholder="Ex: Maria Silva"/>
+          </div>
+          <div class="field">
+            <label>CPF</label>
+            <input id="r-cpf" placeholder="000.000.000-00" maxlength="14" oninput="maskCPF(this)"/>
+          </div>
+          <div class="field field-full">
+            <label>E-mail</label>
+            <input id="r-email" placeholder="seu@email.com"/>
+          </div>
+        </div>
+        <div id="voo-resumo"></div>
+        <div class="form-actions">
+          <button class="btn btn-primary" onclick="cadastrarReserva()">✓ Confirmar Reserva</button>
+          <button class="btn btn-outline" onclick="trocarAba('voos', document.querySelectorAll('.tab')[0])">Voltar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MINHAS RESERVAS -->
+    <div id="page-reservas" class="page">
+      <div class="page-title">Minhas Reservas</div>
+      <div class="page-sub">Histórico de reservas realizadas</div>
+      <div class="card">
+        <div class="tw" id="tabela-reservas"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
